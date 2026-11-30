@@ -25,7 +25,7 @@ npm ci
 npm run build
 ```
 
-The Vite build outputs the static website to `dist/`. Cloudflare Pages project: `netsec-violations`. Production source branch is configured after preview verification.
+The Vite build outputs the static website to `dist/`. Cloudflare Pages project: `netsec-violations`. Production source branch is configured after preview verification. Preview candidate: `fix/netsec-violations-2026-12-01`.
 
 ## Security
 - Content Security Policy and response headers are defined in `public/_headers`.
