@@ -1,47 +1,37 @@
 import { Shield, AlertTriangle, Scale } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
-export const LegalDisclaimer = () => {
-  return (
-    <section className="relative py-8 px-4">
-      <div className="max-w-4xl mx-auto">
-        <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-6 backdrop-blur-sm">
-          <div className="flex items-start gap-4">
-            <div className="flex-shrink-0 p-3 rounded-lg bg-destructive/10 border border-destructive/20">
-              <AlertTriangle className="w-6 h-6 text-destructive" />
+export const LegalDisclaimer = () => (
+  <section className="relative py-8 px-4">
+    <div className="max-w-5xl mx-auto">
+      <div className="rounded-xl border border-primary/25 bg-primary/5 p-5 md:p-6">
+        <div className="flex items-start gap-4">
+          <div className="flex-shrink-0 p-3 rounded-lg bg-primary/10 border border-primary/20">
+            <AlertTriangle className="w-6 h-6 text-primary" />
+          </div>
+          <div className="flex-1 space-y-3">
+            <div className="flex items-center gap-3 flex-wrap">
+              <h2 className="text-lg font-semibold text-foreground">Opseg i pravno upozorenje</h2>
+              <Badge variant="cyber">Istraživanje</Badge>
+              <Badge variant="secondary">Defenzivna uporaba</Badge>
             </div>
-            
-            <div className="flex-1 space-y-4">
-              <div className="flex items-center gap-3 flex-wrap">
-                <h2 className="text-lg font-semibold text-foreground">
-                  Pravno upozorenje
-                </h2>
-                <Badge variant="legal">Članak 143. KZ RH</Badge>
-                <Badge variant="legal">GDPR</Badge>
-              </div>
-              
-              <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
-                <p>
-                  Svi alati prikazani na ovoj stranici namijenjeni su <span className="text-foreground font-medium">isključivo edukaciji, 
-                  istraživanju sigurnosti i detekciji prijetnji</span>. Neovlašteno praćenje, prisluškivanje ili hakiranje 
-                  bez sudskog naloga predstavlja kazneno djelo.
-                </p>
-                
-                <div className="flex flex-wrap gap-4 pt-2">
-                  <div className="flex items-center gap-2 text-xs">
-                    <Scale className="w-4 h-4 text-accent" />
-                    <span>Zakon o elektroničkim komunikacijama</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs">
-                    <Shield className="w-4 h-4 text-accent" />
-                    <span>Kazneni zakon RH</span>
-                  </div>
-                </div>
-              </div>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Sadržaj je edukativan i informativan. Ne predstavlja pravni savjet, certifikaciju,
+              sigurnosni audit ni forenzički nalaz konkretnog uređaja. Zaključci o kompromitiranju
+              zahtijevaju očuvane artefakte, dokumentiranu metodu i stručnu provjeru.
+            </p>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Ne testirajte tuđe uređaje, račune ili mreže bez ovlaštenja. Neovlašteni pristup,
+              presretanje komunikacija i obrada tuđih podataka mogu povlačiti kaznenu ili građansku
+              odgovornost; pravna kvalifikacija ovisi o činjenicama i primjenjivom zakonu.
+            </p>
+            <div className="flex flex-wrap gap-4 pt-1 text-xs text-muted-foreground">
+              <span className="flex items-center gap-2"><Scale className="w-4 h-4 text-primary" /> Hrvatski i EU pravni izvori</span>
+              <span className="flex items-center gap-2"><Shield className="w-4 h-4 text-primary" /> Bez lažnih detekcija</span>
             </div>
           </div>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
