@@ -1,222 +1,91 @@
 import { useState } from "react";
-import { Shield, AlertTriangle, CheckCircle, HelpCircle } from "lucide-react";
+import { AlertTriangle, ClipboardCheck, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-interface Question {
-  id: number;
-  text: string;
-  options: {
-    text: string;
-    score: number;
-  }[];
-}
-
-const questions: Question[] = [
+const evidenceItems = [
   {
-    id: 1,
-    text: "Primjećujete li neuobičajeno brzo pražnjenje baterije?",
-    options: [
-      { text: "Da, drastično", score: 3 },
-      { text: "Ponekad", score: 1 },
-      { text: "Ne", score: 0 },
-    ],
+    id: "apple",
+    title: "Provjerena Appleova obavijest o prijetnji",
+    detail: "Obavijest je potvrđena izravno u Apple Account računu ili službenim Apple kanalima, a ne samo na temelju proslijeđene slike."
   },
   {
-    id: 2,
-    text: "Zagrijava li se uređaj bez očitog razloga?",
-    options: [
-      { text: "Da, često", score: 3 },
-      { text: "Ponekad", score: 1 },
-      { text: "Ne", score: 0 },
-    ],
+    id: "forensic",
+    title: "Neovisni forenzički nalaz",
+    detail: "Stručnjak je dokumentirao konkretne artefakte, vremensku crtu, korištene alate i ograničenja zaključka."
   },
   {
-    id: 3,
-    text: "Primjećujete li neobične zvukove tijekom poziva?",
-    options: [
-      { text: "Da, klikovi/šumovi", score: 3 },
-      { text: "Rijetko", score: 1 },
-      { text: "Ne", score: 0 },
-    ],
-  },
-  {
-    id: 4,
-    text: "Dobivate li nepoznate SMS poruke s čudnim znakovima?",
-    options: [
-      { text: "Da", score: 3 },
-      { text: "Jednom se dogodilo", score: 1 },
-      { text: "Ne", score: 0 },
-    ],
-  },
-  {
-    id: 5,
-    text: "Imate li pristup osjetljivim informacijama (novinar, aktivist, političar)?",
-    options: [
-      { text: "Da, visoko osjetljivim", score: 3 },
-      { text: "Djelomično", score: 2 },
-      { text: "Ne", score: 0 },
-    ],
-  },
+    id: "ioc",
+    title: "Korelacija s javnim indikatorom kompromitiranja",
+    detail: "Artefakt ima podudarajući IOC, kontekst i vremenski raspon iz pouzdanog izvora; sama podudarnost domene nije dovoljna."
+  }
 ];
 
 export const ThreatAssessment = () => {
-  const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [answers, setAnswers] = useState<number[]>([]);
+  const [selected, setSelected] = useState<string[]>([]);
   const [showResult, setShowResult] = useState(false);
+  const strongCount = selected.length;
 
-  const handleAnswer = (score: number) => {
-    const newAnswers = [...answers, score];
-    setAnswers(newAnswers);
-
-    if (currentQuestion < questions.length - 1) {
-      setCurrentQuestion(currentQuestion + 1);
-    } else {
-      setShowResult(true);
-    }
-  };
-
-  const getTotalScore = () => answers.reduce((a, b) => a + b, 0);
-
-  const getResult = () => {
-    const score = getTotalScore();
-    if (score >= 10) {
-      return {
-        level: "high",
-        title: "Visok rizik",
-        description: "Preporučujemo detaljnu provjeru uređaja s MVT alatom i konzultacije sa sigurnosnim stručnjakom.",
-        icon: AlertTriangle,
-        color: "text-destructive",
-        actions: ["Pokrenite MVT skeniranje", "Kontaktirajte Amnesty Tech", "Razmislite o novom uređaju"],
-      };
-    } else if (score >= 5) {
-      return {
-        level: "medium",
-        title: "Srednji rizik",
-        description: "Postoje određeni indikatori. Preporučujemo instalaciju AIMSICD i praćenje aktivnosti.",
-        icon: HelpCircle,
-        color: "text-accent",
-        actions: ["Instalirajte AIMSICD", "Pratite potrošnju baterije", "Provjerite dozvole aplikacija"],
-      };
-    }
-    return {
-      level: "low",
-      title: "Nizak rizik",
-      description: "Nema značajnih indikatora praćenja. Nastavite s osnovnim sigurnosnim praksama.",
-      icon: CheckCircle,
-      color: "text-success",
-      actions: ["Redovito ažurirajte sustav", "Koristite 2FA", "Izbjegavajte sumnjive linkove"],
-    };
-  };
-
-  const resetQuiz = () => {
-    setCurrentQuestion(0);
-    setAnswers([]);
+  const toggle = (id: string) => {
+    setSelected(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id]);
     setShowResult(false);
   };
 
   return (
-    <section className="py-16 px-4">
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-12">
-          <Badge variant="cyber" className="mb-4">Procjena</Badge>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Procjena Rizika od Praćenja
-          </h2>
-          <p className="text-muted-foreground">
-            Odgovorite na nekoliko pitanja kako biste procijenili potencijalnu izloženost nadzoru
+    <section id="assessment" className="py-12 md:py-16 px-4">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-8">
+          <Badge variant="cyber" className="mb-4">Provjera dokaznih tragova</Badge>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4">Evidencija indikatora</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto text-sm md:text-base">
+            Ovo nije skener i ne procjenjuje je li uređaj zaražen. Pomaže razlikovati provjerljive dokazne tragove od nespecifičnih simptoma.
           </p>
         </div>
-
-        <Card variant="cyber" className="overflow-hidden">
-          {!showResult ? (
-            <>
-              <CardHeader className="border-b border-border bg-secondary/30">
-                <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">
-                    Pitanje {currentQuestion + 1} od {questions.length}
-                  </CardTitle>
-                  <div className="flex gap-1">
-                    {questions.map((_, i) => (
-                      <div
-                        key={i}
-                        className={`w-2 h-2 rounded-full transition-colors ${
-                          i < currentQuestion
-                            ? "bg-primary"
-                            : i === currentQuestion
-                            ? "bg-primary animate-pulse"
-                            : "bg-muted"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent className="p-8">
-                <p className="text-xl text-foreground mb-8">
-                  {questions[currentQuestion].text}
-                </p>
-                <div className="space-y-3">
-                  {questions[currentQuestion].options.map((option, index) => (
-                    <Button
-                      key={index}
-                      variant="outline"
-                      className="w-full justify-start text-left h-auto py-4 px-6"
-                      onClick={() => handleAnswer(option.score)}
-                    >
-                      {option.text}
-                    </Button>
-                  ))}
-                </div>
-              </CardContent>
-            </>
-          ) : (
-            <CardContent className="p-8">
-              {(() => {
-                const result = getResult();
-                const ResultIcon = result.icon;
-                return (
-                  <div className="text-center space-y-6">
-                    <div className={`inline-flex p-4 rounded-full bg-secondary ${result.color}`}>
-                      <ResultIcon className="w-12 h-12" />
-                    </div>
-                    
+        <Card variant="cyber">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-lg"><ClipboardCheck className="w-5 h-5 text-primary" /> Označi samo ono što možeš provjeriti</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {evidenceItems.map(item => (
+              <label key={item.id} className="flex gap-3 rounded-lg border border-border p-4 cursor-pointer hover:bg-secondary/40">
+                <input type="checkbox" className="mt-1 accent-primary" checked={selected.includes(item.id)} onChange={() => toggle(item.id)} />
+                <span>
+                  <span className="block font-medium text-foreground text-sm">{item.title}</span>
+                  <span className="block text-xs text-muted-foreground mt-1 leading-relaxed">{item.detail}</span>
+                </span>
+              </label>
+            ))}
+            <div className="flex flex-wrap gap-3">
+              <Button variant="cyber" onClick={() => setShowResult(true)}>Prikaži sažetak</Button>
+              <Button variant="outline" onClick={() => { setSelected([]); setShowResult(false); }}>Očisti odabir</Button>
+            </div>
+            {showResult && (
+              <div className="rounded-lg border border-border bg-secondary/40 p-4" aria-live="polite">
+                {strongCount > 0 ? (
+                  <div className="flex items-start gap-3">
+                    <AlertTriangle className="w-5 h-5 text-primary mt-0.5" />
                     <div>
-                      <Badge 
-                        variant={
-                          result.level === "high" ? "destructive" : 
-                          result.level === "medium" ? "warning" : "success"
-                        }
-                        className="mb-3"
-                      >
-                        {result.title}
-                      </Badge>
-                      <p className="text-muted-foreground">{result.description}</p>
+                      <p className="font-semibold text-foreground">Prijavljeni su potencijalno značajni tragovi.</p>
+                      <p className="text-sm text-muted-foreground mt-1">Ovaj odabir nije potvrda kompromitiranja. Sačuvaj izvorne artefakte i zatraži neovisnu stručnu provjeru.</p>
                     </div>
-
-                    <div className="text-left bg-secondary/50 rounded-lg p-6">
-                      <p className="text-sm font-mono uppercase tracking-wider text-muted-foreground mb-3">
-                        Preporučene akcije:
-                      </p>
-                      <ul className="space-y-2">
-                        {result.actions.map((action, i) => (
-                          <li key={i} className="flex items-center gap-2 text-sm text-foreground">
-                            <Shield className="w-4 h-4 text-primary flex-shrink-0" />
-                            {action}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <Button variant="cyber" onClick={resetQuiz}>
-                      Ponovi procjenu
-                    </Button>
                   </div>
-                );
-              })()}
-            </CardContent>
-          )}
+                ) : (
+                  <div className="flex items-start gap-3">
+                    <ShieldCheck className="w-5 h-5 text-primary mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-foreground">Nije označen nijedan dokazni trag.</p>
+                      <p className="text-sm text-muted-foreground mt-1">To ne potvrđuje da je uređaj čist. Ova provjera ne pristupa uređaju niti provodi skeniranje.</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+            <p className="text-xs text-muted-foreground border-t border-border pt-3">
+              Baterija, zagrijavanje, spor rad, nepoznati oglasi i promjene signala sami po sebi nisu pouzdani dokazi spywarea.
+              Nemoj ovdje učitavati logove, osobne podatke, telefonske brojeve ili identifikatore uređaja.
+            </p>
+          </CardContent>
         </Card>
       </div>
     </section>
