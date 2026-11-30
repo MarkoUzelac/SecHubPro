@@ -25,7 +25,7 @@ const topics = [
     name: "Candiru / Integrity Labs",
     status: "Forenzički dokumentirani slučajevi",
     summary: "Citizen Lab je 2026. objavio tehničke nalaze o spywareu povezanom s Candiruom i njegovoj isporuci kroz ekosustav ciljanja oglasa. Naziv dobavljača i promjene brenda treba provjeravati prema datumu izvješća.",
-    sources: [{ label: "Citizen Lab — Exposing AdFection, 2026.", url: "https://citizenlab.ca/research/exposing-adfection-executive-summary/" }, { label: "Citizen Lab Report 195 (PDF)", url: "https://citizenlab.ca/wp-content/uploads/2026/11/195_Exposing_AdFection.pdf" }]
+    sources: [{ label: "Citizen Lab — Exposing AdFection, 2026.", url: "https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/" }, { label: "Citizen Lab Report 195 (PDF)", url: "https://citizenlab.ca/wp-content/uploads/2026/11/195_Exposing_AdFection.pdf" }]
   },
   {
     icon: Fingerprint,
