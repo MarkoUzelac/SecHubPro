@@ -33,5 +33,5 @@ The Vite build outputs the static website to `dist/`. Cloudflare Pages project: 
 - The source metadata crawler uses an exact host allowlist, HTTPS-only targets, same-host redirects, robots.txt checks, a small response cap and no JavaScript execution.
 - Never store or publish device identifiers, private logs, account data or credentials in the public research repository.
 
-## Evidence standard
+Cloudflare Pages build gate runs the available npm tests before the Vite production build.\n\n## Evidence standard
 Every technical claim should include a primary source, publication date, evidence type and limitations. A public indicator or single metadata match is not proof of infection or attribution.
