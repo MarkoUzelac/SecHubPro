@@ -1,0 +1,72 @@
+name: Netlify production deploy and redirect smoke test
+
+on:
+  push:
+    branches:
+      - deploy/netlify-security-redirect-2026-12-01
+    paths:
+      - ".github/workflows/netlify-production-deploy.yml"
+      - "netlify.toml"
+      - "package.json"
+      - "package-lock.json"
+      - "index.html"
+      - "src/**"
+      - "public/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netlify-netsecviolations-production
+  cancel-in-progress: false
+
+jobs:
+  deploy-and-verify:
+    name: Build, deploy, verify 301 redirect
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: "734d7d1f-a02b-4735-ab8e-1301e2083a97"
+    steps:
+      - name: Checkout isolated deploy branch
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Validate deployment credential is configured
+        shell: bash
+        run: |
+          if [[ -z "${NETLIFY_AUTH_TOKEN}" ]]; then
+            echo "::error::Repository secret NETLIFY_AUTH_TOKEN is missing. Nothing was deployed."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and publish to Netlify production
+        run: npx --yes netlify-cli@latest deploy --build --prod --site "${NETLIFY_SITE_ID}" --message "Production redirect verification from isolated deployment branch"
+
+      - name: Verify the public Netlify 301 redirect
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          const probe = "https://netsecviolations.netlify.app/__redirect_probe?source=github-actions";
+          const expected = "https://security.markouzelacuzy.com/__redirect_probe?source=github-actions";
+          const response = await fetch(probe, { redirect: "manual" });
+          const location = response.headers.get("location");
+          console.log(JSON.stringify({ status: response.status, location }, null, 2));
+          if (response.status !== 301) {
+            throw new Error(`Expected HTTP 301, received HTTP ${response.status}`);
+          }
+          if (location !== expected) {
+            throw new Error(`Unexpected redirect target: ${location ?? "(missing)" }`);
+          }
+          console.log("NETLIFY_REDIRECT_PASS");
+          NODE
