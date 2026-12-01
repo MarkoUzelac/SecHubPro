@@ -1,73 +1,37 @@
-# Welcome to your Lovable project
+# NetSec Violations — Security & Privacy Research
 
-## Project info
+Croatian-language public research portal for digital security, commercial spyware, mobile privacy and evidence literacy.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Public scope
+- Sourced research summaries and case studies.
+- Pegasus, Predator, Candiru and AdFection coverage.
+- Defensive mobile-security and forensics references.
+- Croatian and EU primary legal sources.
+- Evidence handling, metadata correlation and known limitations.
+- SS Web Crawler is integrated into the separate Sentinel Shield Research portal; it is not a standalone commercial product.
 
-## How can I edit this code?
+## Not provided in this release
+- No device scanning or malware-removal function.
+- No automatic spyware detection.
+- No paid forensic services, subscription plans, checkout, or newsletter registration.
+- No contact form that claims to submit data.
+- No claim of GDPR certification or blanket legal compliance.
 
-There are several ways of editing your application.
+## Build
+Node.js 22+ recommended.
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```bash
+npm ci
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+The Vite build outputs the static website to `dist/`. Cloudflare Pages project: `netsec-violations`. Production source branch is configured after preview verification. Preview candidate: `fix/netsec-violations-2026-12-01`.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Security
+- Content Security Policy and response headers are defined in `public/_headers`.
+- `robots.txt` and `sitemap.xml` use the canonical host.
+- The source metadata crawler uses an exact host allowlist, HTTPS-only targets, same-host redirects, robots.txt checks, a small response cap and no JavaScript execution.
+- Never store or publish device identifiers, private logs, account data or credentials in the public research repository.
 
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Cloudflare Pages build gate runs the available npm tests before the Vite production build.\n\n## Evidence standard
+Every technical claim should include a primary source, publication date, evidence type and limitations. A public indicator or single metadata match is not proof of infection or attribution.
