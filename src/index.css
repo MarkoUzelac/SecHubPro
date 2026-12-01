@@ -2,27 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
 @layer base {
   :root {
-    --background: 150 20% 4%;
-    --foreground: 140 30% 94%;
+    --background: 140 20% 4%;
+    --foreground: 140 22% 93%;
 
-    --card: 150 18% 8%;
-    --card-foreground: 140 30% 94%;
+    --card: 143 18% 8%;
+    --card-foreground: 140 22% 93%;
 
-    --popover: 150 18% 6%;
-    --popover-foreground: 140 30% 94%;
+    --popover: 143 18% 6%;
+    --popover-foreground: 140 22% 93%;
 
-    --primary: 145 75% 60%;
-    --primary-foreground: 150 20% 4%;
+    --primary: 141 100% 70%;
+    --primary-foreground: 140 20% 4%;
 
-    --secondary: 150 15% 13%;
-    --secondary-foreground: 140 25% 90%;
+    --secondary: 143 15% 13%;
+    --secondary-foreground: 140 22% 93%;
 
     --muted: 150 12% 15%;
-    --muted-foreground: 150 9% 62%;
+    --muted-foreground: 135 10% 68%;
 
     --accent: 45 100% 60%;
     --accent-foreground: 150 20% 4%;
@@ -36,9 +36,9 @@
     --warning: 45 100% 60%;
     --warning-foreground: 150 20% 4%;
 
-    --border: 150 12% 22%;
-    --input: 150 12% 14%;
-    --ring: 145 75% 60%;
+    --border: 143 12% 22%;
+    --input: 143 12% 14%;
+    --ring: 141 100% 70%;
 
     --radius: 0.75rem;
 
@@ -54,8 +54,8 @@
     --gradient-glow: radial-gradient(ellipse at center, hsl(145 75% 60% / 0.1) 0%, transparent 70%);
 
     /* Typography */
-    --font-mono: 'JetBrains Mono', monospace;
-    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
 
     --sidebar-background: 150 18% 6%;
     --sidebar-foreground: 140 30% 94%;
@@ -248,5 +248,15 @@
   .text-gradient-primary {
     @apply bg-clip-text text-transparent;
     background-image: var(--gradient-primary);
+  }
+}
+
+
+@layer base {
+  ::selection { background: hsl(141 100% 70% / .24); color: hsl(140 22% 93%); }
+  :focus-visible { outline: 2px solid hsl(141 100% 70%); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }
 }
